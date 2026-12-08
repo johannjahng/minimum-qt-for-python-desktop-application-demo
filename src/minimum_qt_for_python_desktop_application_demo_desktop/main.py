@@ -1,29 +1,36 @@
 import importlib.resources
-import pathlib
 import sys
 
-import minimum_qt_for_python_desktop_application_demo as sdk
-from PySide6.QtCore import QFile, QIODevice
-from PySide6.QtUiTools import QUiLoader
+from PySide6.QtCore import QLocale, QTranslator
 from PySide6.QtWidgets import QApplication
-from . import ui
+
+import minimum_qt_for_python_desktop_application_demo as sdk
+from minimum_qt_for_python_desktop_application_demo.models import Counter
+
+from . import i18n
+from .view_models import MainWindowViewModel
+from .views import MainWindowView
+
+
+def install_translator(app: QApplication, locale: QLocale) -> None:
+    translator: QTranslator = QTranslator(app)
+    with importlib.resources.as_file(importlib.resources.files(i18n)) as directory:
+        if not translator.load(locale, "app", "_", str(directory)):
+            sdk.get_logger().info("no translation for %s", locale.name())
+            return
+    app.installTranslator(translator)
 
 
 def main() -> int:
     sdk.init_logger()
+    sdk.get_logger().info("starting %s %s", sdk.DISTRIBUTION, sdk.VERSION)
 
     app: QApplication = QApplication(sys.argv)
+    install_translator(app, QLocale.system())
 
-    ui_loader: QUiLoader = QUiLoader()
-    ui_loader.registerCustomWidget(ui.QMainWindowExt)
+    counter: Counter = Counter(limit=10)
+    view_model: MainWindowViewModel = MainWindowViewModel(counter)
+    view: MainWindowView = MainWindowView.create(view_model)
+    view.show()
 
-    ui_path: pathlib.Path
-    with importlib.resources.path(ui, 'main_window.ui') as ui_path:
-        ui_file: QFile = QFile(str(ui_path))
-        if not ui_file.open(QIODevice.ReadOnly):
-            raise RuntimeError(f"Cannot open {ui_path}: {ui_file.errorString()}")
-        main_window: ui.QMainWindowExt = ui_loader.load(ui_file)
-        ui_file.close()
-    main_window.set_up()
-    main_window.show()
-    return app.exec_()
+    return app.exec()
