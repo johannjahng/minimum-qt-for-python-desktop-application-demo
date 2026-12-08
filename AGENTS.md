@@ -17,18 +17,26 @@ features. See [`docs/mvvm.md`](docs/mvvm.md).
   with the Models under `models/` and logging in `log.py`.
 - `src/minimum_qt_for_python_desktop_application_demo_desktop/`: the desktop
   application.
-  - `main.py`: the composition root that wires the layers together.
+  - `main.py`: the composition root that wires the layers together, and
+    `__main__.py`, which runs it with `python -m`.
+  - `i18n/`: the translations, one `app_<locale>.ts` and its compiled
+    `app_<locale>.qm` per language.
   - `view_models/`: one ViewModel per window.
   - `views/`: one View class and its Qt Designer `.ui` file per window.
-- `tests/`: pytest tests for the Models, ViewModels, and View bindings.
+- `tests/`: pytest tests for the Models, ViewModels, View bindings,
+  translations, and version.
+- `tools/`: scripts that are not part of the program: `build.py` builds the
+  standalone program, and `translations.py` updates and compiles the
+  translations.
 - `docs/`: documentation; see [Documentation](#documentation).
 
 ### What Not to Touch
 
 - Do not edit vendored code, such as Git submodules and third-party
   directories. Change it upstream and update the pinned version instead.
-- Do not edit `pdm.lock` by hand; change it with `pdm add`, `pdm remove`, or
-  `pdm lock`.
+- Do not edit `uv.lock` by hand; change `pyproject.toml` and run `uv lock`.
+- Do not edit the `.qm` files; make them with
+  `uv run python tools/translations.py release`.
 
 ## Design Rules
 

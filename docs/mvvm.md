@@ -39,6 +39,9 @@ window needs to show, in display-ready form:
   value changed.
 - **Presentation logic** lives here, too: formatting `3 / 10`, deciding when a
   button is enabled, and turning `CounterLimitError` into a status message.
+- **Translation** of the text it produces happens here, through `self.tr()`,
+  so the View receives strings that are ready to show. The `.ui` file's own
+  labels are translated by `QUiLoader`.
 
 The ViewModel imports only `QtCore`, never `QtWidgets`, so it can be unit
 tested without a window; see `tests/test_main_window_view_model.py`.
@@ -60,10 +63,10 @@ is nothing in it that needs testing beyond the wiring;
 
 ## Composition Root
 
-`main.py` is the only place that knows all three layers. It creates the Model,
-hands it to the ViewModel, hands the ViewModel to the View, and starts the
-event loop. Swapping the Model for a fake, or reusing the ViewModel behind a
-QML view, only changes this file.
+`main.py` is the only place that knows all three layers. It installs the
+translator, creates the Model, hands it to the ViewModel, hands the ViewModel to
+the View, and starts the event loop. Swapping the Model for a fake, or reusing
+the ViewModel behind a QML view, only changes this file.
 
 ## Adding a Feature
 
@@ -71,5 +74,7 @@ QML view, only changes this file.
 2. Add the state the window needs as a ViewModel property with a notify
    signal, or the action as a slot, and test it.
 3. Add the widget in Qt Designer and bind it in `MainWindowView.bind()`.
+4. Collect and translate any new text; see
+   [Development](development.md#build-and-test-commands).
 
 [Back to the README](../README.md)

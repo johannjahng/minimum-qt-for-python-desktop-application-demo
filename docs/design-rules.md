@@ -19,5 +19,9 @@
    them, and the top-level widget's class is registered as a custom widget.
 8. **Only `main.py` wires the layers together.** No layer creates the layer
    below it.
+9. **Text shown to the user is translatable.** The ViewModel wraps its strings
+   in `self.tr()` with named `{placeholders}` filled by `str.format()`, and
+   `.ui` labels that are not real text, such as placeholders that the binding
+   overwrites, are marked `notr="true"`.
 
 [Back to the README](../README.md)

@@ -2,10 +2,10 @@
 
 ## Install
 
-Install with [pipx](https://pipx.pypa.io/stable/installation/):
+Install with [uv](https://docs.astral.sh/uv/):
 
 ```sh
-pipx install git+https://github.com/johannjahng/minimum-qt-for-python-desktop-application-demo.git
+uv tool install git+https://github.com/johannjahng/minimum-qt-for-python-desktop-application-demo.git
 ```
 
 Then run:
@@ -17,9 +17,20 @@ desktop-app
 ## Run From a Checkout
 
 ```sh
-pdm install
-pdm run desktop-app
+uv sync
+uv run desktop-app
 ```
+
+## Standalone Program
+
+`uv run --isolated --no-editable --group build tools/build.py` builds a program
+that runs with nothing else installed, not even Python; see
+[Python Development](development-python.md#release-build).
+
+## Language
+
+The window follows the system's language. It ships in English and Traditional
+Chinese (`zh_TW`), and falls back to English for any other language.
 
 ## What the Application Does
 

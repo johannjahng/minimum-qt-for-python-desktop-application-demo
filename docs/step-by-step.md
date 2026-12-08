@@ -9,16 +9,18 @@ in the history.
     git init
     ```
 
-2. Initialize the Python project with [PDM](https://pdm-project.org/).
+2. Initialize the Python project. It began with
+   [PDM](https://pdm-project.org/) and later moved to
+   [uv](https://docs.astral.sh/uv/).
 
     ```sh
-    pdm init
+    uv init --package
     ```
 
 3. Add [Qt for Python](https://doc.qt.io/qtforpython) as a dependency.
 
     ```sh
-    pdm add PySide6
+    uv add PySide6-Essentials==6.12.1
     ```
 
 4. Create a main window
@@ -26,12 +28,12 @@ in the history.
    with [Qt Designer](https://doc.qt.io/qt-6/qtdesigner-manual.html).
 
     ```sh
-    pdm run pyside6-designer
+    uv run pyside6-designer
     ```
 
 5. Create the desktop application entry point under `[project.scripts]` in
-   `pyproject.toml`, install it with `pdm install`, and run it with
-   `pdm run desktop-app`.
+   `pyproject.toml`, install it with `uv sync`, and run it with
+   `uv run desktop-app`.
 
 6. Add the logging function to the Qt-free core package.
 
@@ -43,5 +45,8 @@ in the history.
 9. Get the widgets defined in the Qt Designer UI file.
 
 10. Split the code into Model, ViewModel, and View layers; see [MVVM](mvvm.md).
+
+11. Translate the user interface with Qt Linguist, and build a standalone
+    program with Nuitka; see [Development](development.md).
 
 [Back to the README](../README.md)
