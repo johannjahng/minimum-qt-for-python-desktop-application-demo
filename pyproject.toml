@@ -14,3 +14,22 @@ license = {text = "MPLv2"}
 
 [project.scripts]
 desktop-app = "minimum_qt_for_python_desktop_application_demo_desktop.main:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[tool.pdm.scripts]
+test = "pytest"
+lint = "ruff check src tests"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
