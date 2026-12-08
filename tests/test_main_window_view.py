@@ -1,17 +1,8 @@
-import os
-
-import pytest
 from PySide6.QtWidgets import QApplication
 
 from minimum_qt_for_python_desktop_application_demo.models import Counter
 from minimum_qt_for_python_desktop_application_demo_desktop.view_models import MainWindowViewModel
 from minimum_qt_for_python_desktop_application_demo_desktop.views import MainWindowView
-
-
-@pytest.fixture(scope="module")
-def app() -> QApplication:
-    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-    return QApplication.instance() or QApplication([])
 
 
 def test_view_follows_view_model(app: QApplication) -> None:

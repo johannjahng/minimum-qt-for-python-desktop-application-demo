@@ -1,4 +1,5 @@
 import importlib.resources
+import logging
 
 from PySide6.QtCore import QFile, QIODevice
 from PySide6.QtGui import QCloseEvent
@@ -9,7 +10,7 @@ import minimum_qt_for_python_desktop_application_demo as sdk
 
 from ..view_models import MainWindowViewModel
 
-_logger = sdk.get_logger(__name__)
+_logger: logging.Logger = sdk.get_logger()
 
 
 class MainWindowView(QMainWindow):

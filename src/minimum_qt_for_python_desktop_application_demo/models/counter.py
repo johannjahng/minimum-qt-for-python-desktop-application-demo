@@ -1,6 +1,8 @@
+import logging
+
 from .. import log
 
-_logger = log.get_logger(__name__)
+_logger: logging.Logger = log.get_logger()
 
 
 class CounterLimitError(Exception):

@@ -1,9 +1,11 @@
+import logging
+
 from PySide6.QtCore import Property, QObject, Signal, Slot
 
 import minimum_qt_for_python_desktop_application_demo as sdk
 from minimum_qt_for_python_desktop_application_demo.models import Counter, CounterLimitError
 
-_logger = sdk.get_logger(__name__)
+_logger: logging.Logger = sdk.get_logger()
 
 
 class MainWindowViewModel(QObject):
@@ -22,7 +24,7 @@ class MainWindowViewModel(QObject):
         self._sync_from_model()
 
     def _get_title(self) -> str:
-        return f"Minimum Qt for Python Desktop Application v{sdk.VERSION}"
+        return self.tr("Minimum Qt for Python Desktop Application v{version}").format(version=sdk.VERSION)
 
     def _get_count_text(self) -> str:
         return self._count_text
@@ -48,7 +50,7 @@ class MainWindowViewModel(QObject):
             self._counter.increment()
         except CounterLimitError:
             _logger.warning("increment rejected at limit %d", self._counter.limit)
-            self._set_status_message(f"The limit of {self._counter.limit} is reached")
+            self._set_status_message(self._limit_message())
             return
         self._sync_from_model()
 
@@ -62,9 +64,12 @@ class MainWindowViewModel(QObject):
         self._set_can_increment(not self._counter.is_at_limit)
         self._set_can_reset(self._counter.value > 0)
         if self._counter.is_at_limit:
-            self._set_status_message(f"The limit of {self._counter.limit} is reached")
+            self._set_status_message(self._limit_message())
         else:
             self._set_status_message("")
+
+    def _limit_message(self) -> str:
+        return self.tr("The limit of {limit} is reached").format(limit=self._counter.limit)
 
     def _set_count_text(self, value: str) -> None:
         if self._count_text != value:
