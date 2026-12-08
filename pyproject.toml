@@ -6,9 +6,9 @@ authors = [
     {name = "Johann Chang", email = "johann.chang@outlook.com"},
 ]
 dependencies = [
-    "PySide6>=6.6.1",
+    "PySide6-Essentials==6.12.1",
 ]
-requires-python = ">=3.11, <3.13"
+requires-python = ">=3.14, <3.15"
 readme = "README.md"
 license = {text = "MPLv2"}
 
@@ -17,19 +17,27 @@ desktop-app = "minimum_qt_for_python_desktop_application_demo_desktop.main:main"
 
 [dependency-groups]
 dev = [
-    "pytest>=8",
-    "ruff>=0.8",
+    "pytest==9.2.0",
+]
+build = [
+    "Nuitka[onefile]==4.4.2",
 ]
 
-[tool.pdm.scripts]
-test = "pytest"
-lint = "ruff check src tests"
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "src/minimum_qt_for_python_desktop_application_demo",
+    "src/minimum_qt_for_python_desktop_application_demo_desktop",
+]
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/**/*" }]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 120
-
-[tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B"]
